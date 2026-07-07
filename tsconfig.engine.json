@@ -1,0 +1,24 @@
+{
+  // Engine purity gate: the simulation engine, catalog, problems, and worker
+  // protocol must compile with NO DOM lib and no React. Any leak of UI code
+  // into these directories is a build error via `npm run check`.
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src/engine", "src/catalog", "src/problems", "src/worker/protocol.ts"]
+}
